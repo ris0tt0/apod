@@ -1,59 +1,42 @@
-import { useEffect, useState, useTransition } from 'react';
-import { useNavigate, useParams } from 'react-router';
+import { startTransition, Suspense, use, useEffect, useState } from 'react';
+import { useParams } from 'react-router';
+import { ErrorBoundary } from 'react-error-boundary';
 import ApodItemDisplay from '../../components/ApodDisplay';
-import { getJSONForDate } from '../../controller';
-import type { ApodItem } from '../../db';
-import { isValidISODate } from '../../utils';
+import { fetchJSONForDateData } from '../../controller';
+import APODSkeleton from './skeleton';
 
 export type DateParams = {
   date: string;
 };
 
-function APODSkeleton() {
-  return (
-    <div
-      role="status"
-      className="flex flex-col p-4 rounded-lg shadow animate-pulse"
-    >
-      <div className="flex w-96 h-7 mb-4 bg-gray-300 rounded"></div>
-      <div className="flex w-full h-96 mb-4 bg-gray-300 rounded"></div>
+function ApodLoader({ apodDate }: { apodDate: string }) {
+  const apodData = use(fetchJSONForDateData(apodDate));
 
-      <div className="h-2 bg-gray-200 rounded-full mb-4"></div>
-      <div className="h-2 bg-gray-200 rounded-full mb-4"></div>
-      <div className="h-2 bg-gray-200 rounded-full max-w-82.5 mb-4"></div>
-      <div className="h-2 bg-gray-200 rounded-full w-32 max-w-75 mb-4"></div>
-
-      <span className="sr-only">Loading...</span>
-    </div>
-  );
+  return <ApodItemDisplay apod={apodData} />;
 }
 
 export default function APOD() {
-  const [apod, setApod] = useState<ApodItem | null>(null);
   const params = useParams<DateParams>();
-  const navigate = useNavigate();
-  const [isPending, startTransition] = useTransition();
+  const [apodDate, setApodDate] = useState<string>(params.date ?? '');
 
   useEffect(() => {
-    const isValidDate = isValidISODate(params.date ?? '');
-
-    if (!isValidDate) navigate('/');
-    else {
-      startTransition(async () => {
-        const data = await getJSONForDate(params.date ?? '');
-        if (data) {
-          setApod(data);
-        }
-      });
-    }
+    startTransition(() => {
+      setApodDate(params.date ?? '');
+    });
   }, [params]);
-  if (isPending) {
-    return <APODSkeleton />;
-  }
 
-  if (apod !== null) {
-    return <ApodItemDisplay apod={apod} />;
-  }
-
-  return null;
+  return (
+    <ErrorBoundary
+      key={apodDate}
+      fallbackRender={() => (
+        <article className="flex flex-1 flex-col justify-center items-center">
+          <p>⚠️ Something went wrong loading the APOD Date.</p>
+        </article>
+      )}
+    >
+      <Suspense key={apodDate} fallback={<APODSkeleton />}>
+        <ApodLoader apodDate={apodDate} />
+      </Suspense>
+    </ErrorBoundary>
+  );
 }

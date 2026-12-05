@@ -18,7 +18,10 @@ export function isValidISODate(date: string) {
 export function getISOToday() {
   const date = new Date();
 
-  return `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
+  const day =
+    date.getDate() < 10 ? `0${date.getDate()}` : date.getDate().toString();
+
+  return `${date.getFullYear()}-${date.getMonth() + 1}-${day}`;
 }
 
 const isoDateRegex = /^\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01])$/;

@@ -1,6 +1,5 @@
 interface ImportMetaEnv {
   readonly VITE_NASA_API_KEY: string;
-  // more env variables...
 }
 
 interface ImportMeta {
