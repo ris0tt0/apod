@@ -5,7 +5,6 @@ import { getISOToday } from '../utils';
 
 export default function DatePicker() {
   const params = useParams<DateParams>();
-
   const today = params.date ?? getISOToday();
   const navigate = useNavigate();
   const [dateValue, setDateValue] = useState(today);

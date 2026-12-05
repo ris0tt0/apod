@@ -25,7 +25,7 @@ const options = {
 
 export default function ApodItemDisplay({ apod }: { apod: ApodItem }) {
   return (
-    <div className="flex flex-1 flex-col py-2">
+    <article className="flex flex-1 flex-col py-2">
       <h2 className="text-3xl font-bold">{apod.title}</h2>
       <img
         src={apod.hdurl}
@@ -34,6 +34,6 @@ export default function ApodItemDisplay({ apod }: { apod: ApodItem }) {
       />
       <p>{parse(apod.explanation ?? '', options)}</p>
       <p>{parse(apod.copyright ?? '', options)}</p>
-    </div>
+    </article>
   );
 }

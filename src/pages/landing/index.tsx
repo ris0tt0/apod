@@ -3,7 +3,7 @@ import DatePicker from '../../components/DatePicker';
 
 export default function LandingPage() {
   return (
-    <div className=" h-dvh flex flex-col p-3">
+    <main className=" h-dvh flex flex-col p-3">
       <header>
         <h1 className="bg-slate-200 py-2 text-5xl font-bold justify-center flex">
           Astronomy Picture of the Day
@@ -54,6 +54,6 @@ export default function LandingPage() {
           </small>
         </p>
       </footer>
-    </div>
+    </main>
   );
 }
