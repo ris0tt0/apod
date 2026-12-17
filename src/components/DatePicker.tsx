@@ -15,11 +15,7 @@ export default function DatePicker() {
   };
 
   return (
-    <form
-      onSubmit={handleOnSubmit}
-      method="post"
-      className="flex flex-col py-2"
-    >
+    <form onSubmit={handleOnSubmit} className="flex flex-col py-2">
       <div className="flex items-baseline justify-center">
         <label htmlFor="start" className="block px-3 font-medium text-gray-900">
           APOD Date:

@@ -1,19 +1,13 @@
-import { startTransition, Suspense, use, useEffect, useState } from 'react';
-import { useParams } from 'react-router';
+import { startTransition, Suspense, useEffect, useState } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
+import { useParams } from 'react-router';
 import ApodItemDisplay from '../../components/ApodDisplay';
-import { fetchJSONForDateData } from '../../controller';
+import LoadingError from './error';
 import APODSkeleton from './skeleton';
 
 export type DateParams = {
   date: string;
 };
-
-function ApodLoader({ apodDate }: { apodDate: string }) {
-  const apodData = use(fetchJSONForDateData(apodDate));
-
-  return <ApodItemDisplay apod={apodData} />;
-}
 
 export default function APOD() {
   const params = useParams<DateParams>();
@@ -26,16 +20,9 @@ export default function APOD() {
   }, [params]);
 
   return (
-    <ErrorBoundary
-      key={apodDate}
-      fallbackRender={() => (
-        <article className="flex flex-1 flex-col justify-center items-center">
-          <p>⚠️ Something went wrong loading the APOD Date.</p>
-        </article>
-      )}
-    >
+    <ErrorBoundary key={apodDate} fallbackRender={() => <LoadingError />}>
       <Suspense key={apodDate} fallback={<APODSkeleton />}>
-        <ApodLoader apodDate={apodDate} />
+        <ApodItemDisplay apodDate={apodDate} />
       </Suspense>
     </ErrorBoundary>
   );
